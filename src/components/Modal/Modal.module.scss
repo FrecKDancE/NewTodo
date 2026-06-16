@@ -1,0 +1,75 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: white;
+  border-radius: 24px;
+  width: 960px;
+  max-width: 90%;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.header {
+  background: linear-gradient(135deg, #5c6bc0 0%, #3f51b5 100%);
+  padding: 24px;
+  border-radius: 24px 24px 0 0;
+  color: white;
+
+  h2 {
+    margin: 0;
+    font-size: 1rem; /* 32px */
+    text-align: center;
+    color: white;
+  }
+}
+
+.content {
+  padding: 30px;
+}
+
+.input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  font-size: 0.75rem; /* 24px */
+  transition: all 0.3s ease;
+  margin-bottom: 20px;
+
+  &:focus {
+    outline: none;
+    border-color: #5c6bc0;
+  }
+}
+
+.buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 20px;
+
+  button {
+    font-size: 0.75rem; /* 24px */
+    padding: 10px 20px;
+    font-weight: 600;
+    color: white;
+  }
+
+  &__addBtn {
+    background: linear-gradient(135deg, #66bb6a 0%, #43a047 100%);
+  }
+
+  &__cancelBtn {
+    background: linear-gradient(135deg, #ef5350 0%, #e53935 100%);
+  }
+}

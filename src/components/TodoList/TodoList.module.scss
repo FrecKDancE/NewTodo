@@ -1,0 +1,187 @@
+.container {
+  width: 1280px;
+  max-width: 100%;
+  margin: 0 auto;
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  margin-bottom: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  height: calc(100vh - 40px - 206px - 30px - 30px - 149px);
+  display: flex;
+  flex-direction: column;
+
+  h2 {
+    margin: 0 0 20px 0;
+    padding: 0;
+    font-size: 1em; /* 32px */
+    text-align: center;
+    color: #333;
+    flex-shrink: 0;
+
+    &::after {
+      content: '';
+      display: block;
+      width: 200px;
+      height: 3px;
+      background: linear-gradient(135deg, #5c6bc0 0%, #3f51b5 100%);
+      margin: 10px auto 0;
+      border-radius: 3px;
+    }
+  }
+
+  > p {
+    text-align: center;
+    color: #999;
+    font-size: 0.75rem; /* 24px */
+    padding: 40px;
+    margin: auto;
+  }
+}
+
+.todoList {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  gap: 10px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  flex: 1;
+
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #5c6bc0 0%, #3f51b5 100%);
+    border-radius: 10px;
+    
+    &:hover {
+      background: linear-gradient(135deg, #3f51b5 0%, #283593 100%);
+    }
+  }
+
+  &__task {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+
+    &:hover {
+      transform: translateX(5px);
+      background: #f0f2f5;
+    }
+  }
+
+  &__text {
+    font-size: 0.75rem; /* 24px */
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    color: #333;
+  }
+}
+
+// Стили для разных статусов
+.active {
+  border-left: 4px solid #42a5f5;
+  background: #f8f9fa;
+  
+  .todoList__text {
+    color: #2c3e50;
+  }
+}
+
+.completed {
+  background: #f5f5f5;
+  border-left: 4px solid #66bb6a; 
+  
+  .todoList__text {
+    color: #999;
+  }
+}
+
+.cancelled {
+  border-left: 4px solid #ef5350;
+  background: #fafafa;
+  
+  .todoList__text {
+    color: #999;
+  }
+}
+
+// Кнопки в TodoList
+.buttons {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-shrink: 0; // ✅ Кнопки не сжимаются
+
+  button {
+    font-size: 0.75rem; /* 24px */
+    padding: 8px 16px;
+    min-width: 50px;
+    font-weight: 600;
+    color: white;
+    border: none;
+    cursor: pointer;
+    
+    &:hover {
+      transform: scale(1.05);
+      filter: brightness(0.95);
+    }
+    
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+
+  // Кнопка редактирования (✏️)
+  button:first-child {
+    background: linear-gradient(135deg, #5c6bc0 0%, #3f51b5 100%);
+  }
+
+  // Кнопка ✅
+  button:nth-child(2) {
+    background: linear-gradient(135deg, #66bb6a 0%, #43a047 100%);
+  }
+
+  // Кнопка ❌
+  button:nth-child(3) {
+    background: linear-gradient(135deg, #ef5350 0%, #e53935 100%);
+  }
+
+  // Кнопка ↩️ (когда она последняя)
+  button:last-child {
+    background: linear-gradient(135deg, #42a5f5 0%, #1e88e5 100%);
+  }
+}
+
+// Анимация появления задач
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.todoList__task {
+  animation: slideIn 0.3s ease;
+}
