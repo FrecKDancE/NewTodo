@@ -1,149 +1,81 @@
-import { useState } from 'react'
-import Header from '../Header/Header.jsx'
-import TodoList from '../TodoList/TodoList.jsx'
-import Footer from '../Footer/Footer.jsx'
-import Modal from '../Modal/Modal.jsx'
-import './App.css'
+// src/App.jsx
+import { useState } from 'react';
+import { useTasks } from '../../hooks/useTasks';
+import Header from '../Header/Header.jsx';
+import TodoList from '../TodoList/TodoList.jsx';
+import Footer from '../Footer/Footer.jsx';
+import Modal from '../Modal/Modal.jsx';
+import './App.css';
 
 function App() {
-  const [tasks, setTasks] = useState([])
-  const [nextId, setNextId] = useState(1)
-  const [isModalOpen, setIsModalOpen] = useState(false)
-  const [filter, setFilter] = useState('all') // 'all', 'active', 'completed', 'cancelled'
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [filter, setFilter] = useState('all');
+  const [editingTask, setEditingTask] = useState(null)
 
-  const [activeCount, setActiveCount] = useState(0)
-  const [completedCount, setCompletedCount] = useState(0)
-  const [cancelledCount, setCancelledCount] = useState(0)
-  
-  // Фильтрация задач
-  const getFilteredTasks = () => {
-    switch(filter) {
-      case 'active':
-        return tasks.filter(task => task.status === 'active')
-      case 'completed':
-        return tasks.filter(task => task.status === 'completed')
-      case 'cancelled':
-        return tasks.filter(task => task.status === 'cancelled')
-      default:
-        return tasks
-    }
+  // Вся логика с задачами в хуке
+  const {
+    tasks,
+    addTask,
+    editTask,
+    clearTasks,
+    completeTask,
+    cancelTask,
+    restoreTask,
+    getFilteredTasks,
+    getCounts,
+  } = useTasks();
+
+  const filteredTasks = getFilteredTasks(filter);
+  const counts = getCounts();
+
+  const handleOpenAddModal = () => {
+    setEditingTask(null)
+    setIsModalOpen(true)
   }
 
-  const addTask = (taskText) => {
-    const newTask = {
-      id: nextId,
-      text: taskText,
-      status: 'active'
-    } 
-    setTasks(prevTasks => [...prevTasks, newTask])
-    setNextId(prevId => prevId + 1)
-    setActiveCount(prevActiveCount => prevActiveCount + 1)
+  const handleEditModal = (task) => {
+    setEditingTask(task)
+    setIsModalOpen(true)  
   }
 
-  const clearTaskList = () => {
-    setTasks([])
-    setNextId(1)
-    setActiveCount(0)
-    setCompletedCount(0)
-    setCancelledCount(0)
+  const handleCloseModal = () => {
+    setEditingTask(null)
+    setIsModalOpen(false)
   }
-
-  const completedTask = (id) => {
-    const task = tasks.find(task => task.id === id)
-    if (task && task.status === 'active') {
-      setTasks(prevTasks => prevTasks.map(task => 
-        task.id === id 
-          ? { ...task, status: 'completed' }
-          : task
-      ))
-      setActiveCount(prev => prev - 1)
-      setCompletedCount(prev => prev + 1)  
-    }
-    else if (task && task.status === 'cancelled') {
-      setTasks(prevTasks => prevTasks.map(task => 
-        task.id === id 
-          ? { ...task, status: 'completed' }
-          : task
-      ))
-      setCancelledCount(prev => prev - 1)
-      setCompletedCount(prev => prev + 1)
-    }
-  }
-
-  const cancelledTask = (id) => {
-    const task = tasks.find(task => task.id === id)
-    if (task && task.status === 'active') {
-      setTasks(prevTasks => prevTasks.map(task => 
-        task.id === id 
-          ? { ...task, status: 'cancelled' }
-          : task
-      ))
-      setActiveCount(prev => prev - 1)
-      setCancelledCount(prev => prev + 1)
-    }
-    else if (task && task.status === 'completed') {
-      setTasks(prevTasks => prevTasks.map(task => 
-        task.id === id 
-          ? { ...task, status: 'cancelled' }
-          : task
-      ))
-      setCompletedCount(prev => prev - 1)
-      setCancelledCount(prev => prev + 1)
-    }
-  }
-
-  const restoreTask = (id) => {
-    const task = tasks.find(task => task.id === id)
-    if (task && task.status === 'completed') {
-      setTasks(prevTasks => prevTasks.map(task => 
-        task.id === id 
-          ? { ...task, status: 'active' }
-          : task
-      ))
-      setCompletedCount(prev => prev - 1)
-      setActiveCount(prev => prev + 1)    
-    }
-    else if (task && task.status === 'cancelled') {
-      setTasks(prevTasks => prevTasks.map(task => 
-        task.id === id 
-          ? { ...task, status: 'active' }
-          : task
-      ))
-      setCancelledCount(prev => prev - 1)
-      setActiveCount(prev => prev + 1)    
-    }
-  }
-
-  const filteredTasks = getFilteredTasks()
 
   return (
     <>
       <Header 
-        onOpenModal={() => setIsModalOpen(true)}
-        onClearTasks={clearTaskList}
+        onOpenModal={handleOpenAddModal}
+        onClearTasks={clearTasks}
       />
       <TodoList 
         tasks={filteredTasks}
-        onCompletedTask={completedTask}         
-        onCancelledTask={cancelledTask}
+        onCompletedTask={completeTask}
+        onCancelledTask={cancelTask}
         onRestoreTask={restoreTask}
+        onEditTask={handleEditModal}
       />
       <Footer 
         tasksCount={tasks.length}
-        activeCount={activeCount}
-        completedCount={completedCount}
-        cancelledCount={cancelledCount}
+        activeCount={counts.active}
+        completedCount={counts.completed}
+        cancelledCount={counts.cancelled}
         filter={filter}
         onFilterChange={setFilter}
       />
       
       <Modal 
+        key={editingTask ? editingTask.id : 'new'}
         isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
         onAdd={addTask}
+        onEdit={editTask}
+        editingTask={editingTask}
+        onClose={handleCloseModal}
+        
       />
     </>
-  )
+  );
 }
 
-export default App
+export default App;

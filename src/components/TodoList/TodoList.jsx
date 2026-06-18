@@ -1,6 +1,6 @@
 import styles from './TodoList.module.scss'
 
-const TodoList = ({ tasks, onCancelledTask, onRestoreTask, onCompletedTask }) => {
+const TodoList = ({ tasks, onCancelledTask, onRestoreTask, onCompletedTask, onEditTask }) => {
 
     const renderTaskText = (task) => {
         switch(task.status) {
@@ -55,7 +55,12 @@ const TodoList = ({ tasks, onCancelledTask, onRestoreTask, onCompletedTask }) =>
                         >
                             {renderTaskText(task)}
                             <div className={styles.buttons}>
-                                <button>✏️</button>
+                                <button 
+                                    aria-label='Редактировать'
+                                    onClick={() => onEditTask(task)}
+                                >
+                                        ✏️
+                                </button>
                                 {renderTaskButton(task)}
                             </div>
                         </li>
